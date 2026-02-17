@@ -1,7 +1,5 @@
-from sqlalchemy import Column, Float, ForeignKey, Integer, String
-
+from sqlalchemy import Column, Integer, String, Float,String, ForeignKey
 from app.db.database import Base
-
 
 class Order(Base):
     __tablename__ = "orders"
@@ -12,5 +10,5 @@ class Order(Base):
 
     quantity = Column(Integer, nullable=False)
     total_amount = Column(Float, nullable=False)
-    payment_status = Column(String, default="pending")
-    order_status = Column(String, default="created")
+    payment_status = Column(String, default="pending")  # pending, completed, failed
+    order_status = Column(String, default="created")  # pending, shipped, delivered, cancelled
